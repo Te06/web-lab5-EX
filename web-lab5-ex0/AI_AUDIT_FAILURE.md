@@ -1,15 +1,37 @@
-# Nhật ký lỗi triển khai do AI
+# AI Failure Audit
 
-## Lỗi trong lệnh kiểm thử do AI tạo
+## AI-Generated Verification Errors
 
-1. **Thiếu cấu hình JSX khi gọi esbuild.** Script Node gọi `transformSync` với nội dung tệp JSX nhưng bỏ qua tùy chọn loader. esbuild dùng loader JavaScript mặc định cho chuỗi đầu vào và dừng trước khi chạy các assertion. Lần chạy tiếp theo truyền `{ loader: 'jsx' }` và chạy được các kiểm tra phân trang.
-2. **Mất dấu tiếng Việt khi truyền script qua PowerShell.** Lệnh kiểm thử truyền script cho Node qua stdin. Chuỗi mong đợi có dấu bị đổi thành dấu hỏi, dẫn đến assertion sai dù trang đã render. Lần chạy sau giữ nguyên mã ứng dụng và thay phép so sánh chuỗi tiếng Việt bằng kiểm tra cấu trúc trạng thái rỗng, kèm các assertion ASCII cho trang và state ban đầu. Lượt chạy này đạt yêu cầu cho phân bố 6/6/1, danh sách rỗng, giới hạn trang, khóa ổn định, render ban đầu và reducer đổi theme.
-3. **Mất dấu nháy trong lệnh kiểm tra HTTP ở bước khởi tạo.** Cách truyền mã qua `node -e` trong PowerShell làm mất dấu nháy của chuỗi JavaScript, dẫn đến lỗi cú pháp. Lần kiểm tra tiếp theo dùng `curl.exe` và nhận HTTP 200 cho trang gốc và mô-đun JSX.
+### Missing esbuild JSX Loader
 
-## Lỗi quyền môi trường
+- **Issue.** An AI-generated Node.js verification script failed before executing assertions.
+- **Root Cause.** The script passed JSX source to `transformSync` without specifying a loader. esbuild applied the default JavaScript loader.
+- **Resolution.** The verification command set `{ loader: 'jsx' }`.
+- **Verification Result.** The corrected loader enabled the pagination assertions to execute.
 
-Lần cài npm đầu gặp `EACCES` khi kết nối registry. Lần chạy dev server đầu gặp lỗi quyền đọc của esbuild. Cả hai thao tác thành công khi chạy lại với quyền được cấp. Hai sự cố này thuộc môi trường sandbox.
+### PowerShell Character Encoding
 
-## Kiểm tra trình duyệt
+- **Issue.** An AI-generated assertion failed when comparing rendered Vietnamese text.
+- **Root Cause.** PowerShell replaced accented characters with question marks when piping the verification script to Node.js via standard input.
+- **Resolution.** The script checked the structure of the empty state and used ASCII assertions for the page indicator and initial state. Application source remained unchanged.
+- **Verification Result.** The corrected checks passed for the 6/6/1 page distribution, empty state, page boundaries, stable keys, initial rendering, and theme reducer.
 
-Sinh viên xác nhận đã kiểm tra thủ công thành công Exercise 0.1 và 0.2 trên trình duyệt.
+### PowerShell Quotation Handling
+
+- **Issue.** An AI-generated HTTP verification command failed with a JavaScript syntax error.
+- **Root Cause.** PowerShell argument handling removed quotation marks from JavaScript string literals passed through `node -e`.
+- **Resolution.** The HTTP check was repeated with `curl.exe`.
+- **Verification Result.** The application root and JSX module both returned HTTP 200.
+
+## Environment Issues
+
+### Sandbox Permissions
+
+- **Issue.** npm installation encountered `EACCES` when connecting to the registry. The initial Vite development server run failed during esbuild dependency optimization.
+- **Root Cause.** Sandbox restrictions blocked registry access and directory reads required by esbuild.
+- **Resolution.** Both operations were repeated with approved permissions.
+- **Verification Result.** npm installation completed and the Vite development server started successfully.
+
+## Manual Browser Verification
+
+The student confirmed that Exercises 0.1 and 0.2 passed manual browser verification.
