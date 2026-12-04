@@ -1,0 +1,27 @@
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+}
+
+main {
+  max-width: 42rem;
+  margin-inline: auto;
+  padding: 1rem;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+button,
+select {
+  font: inherit;
+}
+
+li {
+  margin-block: 0.5rem;
+  overflow-wrap: anywhere;
+}

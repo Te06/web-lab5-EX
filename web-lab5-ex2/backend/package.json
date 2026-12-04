@@ -1,0 +1,14 @@
+{
+  "name": "web-lab5-ex2-backend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.0.0",
+    "mongoose": "^8.0.0",
+    "pusher": "^5.2.0",
+    "firebase-admin": "^13.0.0"
+  }
+}
