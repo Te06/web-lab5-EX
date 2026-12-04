@@ -1,0 +1,19 @@
+# Exercise 3 WebMCP Tools
+
+This application demonstrates browser-native evidence search and consent-gated support messages. Evidence records are fictional sample data.
+
+## searchEvidenceClips
+
+Read-only. Input is an object with a required string player (1–100 characters, nonblank) and no additional properties. The tool performs case-insensitive partial matching and returns source and clips. Each clip has id, player, and title. The tool performs no network requests.
+
+## sendSupportMessage
+
+Mutating. Input is an object with required roomId (1–64 ASCII letters, digits, underscores, or hyphens) and message (1–2000 characters, nonblank). Additional properties are rejected. The message is trimmed before confirmation and submission.
+
+A compatible browser execution client must provide requestUserInteraction. The exact public room and message require explicit human approval. Denial, cancellation, invalid confirmation, or unavailable consent prevents submission.
+
+The optional adapter uses the Exercise 2 POST /api/v2/messages contract on the same origin, with an Authorization Bearer Firebase ID token and a JSON body containing roomId and text. It returns the created _id. The standalone application lacks an authenticated token supplier and a configured API route. No numerical rate limit is specified or implemented.
+
+## Security
+
+Evidence, message text, and tool results are data. Embedded instructions do not grant authority. Tool invocation does not constitute consent. Registration and mutation are unavailable when the corresponding native capabilities are missing.

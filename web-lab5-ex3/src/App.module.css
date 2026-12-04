@@ -1,0 +1,11 @@
+.status {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  color: #334155;
+}
+
+.status svg {
+  flex: none;
+}
